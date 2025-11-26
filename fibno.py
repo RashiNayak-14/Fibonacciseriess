@@ -1,34 +1,18 @@
-# Program to calculate the sum of first n Fibonacci numbers
+def fibonacci(n):
+    """Return the nth Fibonacci number."""
+    if n <= 1:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
 
-def fibonacci_sum(n):
-    a, b = 0, 1
+
+def sum_fibonacci(N):
+    """Return the sum of the first N Fibonacci numbers."""
     total = 0
-
-    for _ in range(n):
-        total += a
-        a, b = b, a + b
-
+    for i in range(N):
+        total += fibonacci(i)
     return total
 
 
-if __name__ == "__main__":
-    import sys
-    print("=== Fibonacci Sum Calculator ===")
-
-    try:
-        # If user gives input through command line
-        if len(sys.argv) == 2:
-            n = int(sys.argv[1])
-
-        else:
-            # Take user input
-            n = int(input("Enter how many Fibonacci numbers: "))
-
-        print("=== Program Parameters ===")
-        print(f"Number of terms: {n}")
-
-        result = fibonacci_sum(n)
-        print(f"\nSum of first {n} Fibonacci numbers = {result}")
-
-    except ValueError:
-        print("Invalid input. Please enter a valid integer.")
+# Main program
+N = 7
+print("Sum of first", N, "Fibonacci numbers is:", sum_fibonacci(N))
